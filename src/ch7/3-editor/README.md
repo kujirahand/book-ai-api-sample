@@ -13,6 +13,8 @@
 ├── pyproject.toml    # プロジェクト設定と依存ライブラリ一覧
 ├── main.py           # 画面からの呼び出しを受け付ける本体
 ├── editor_core.py    # GUIに依存しない中核処理
+├── tests/
+│   └── test_editor_core.py  # 中核処理のテスト
 └── web/
     ├── index.html    # エディタの編集画面
     ├── style.css     # 画面の配置と配色
@@ -27,10 +29,10 @@ AIリライトを使うには、環境変数「OPENROUTER_API_KEY」にOpenRoute
 uv run python main.py
 ```
 
-中核処理のテストは、2つ上のsrcフォルダで実行します。
+中核処理のテストも、このフォルダで実行します。
 
 ```bash
-uv run pytest ch7/tests/test_ch7_editor.py
+uv run pytest
 ```
 
 ## 解説の読み方
