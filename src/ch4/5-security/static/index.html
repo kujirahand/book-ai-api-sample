@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カロリー管理アプリ</title>
+  <!-- 画面の装飾スタイルを読み込む --- (※1) -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- ヘッダー：ログイン中のユーザー名とログアウトフォーム --- (※2) -->
+  <header>
+    <h1>カロリー管理アプリ</h1>
+    {% if user %}
+    <div id="userArea" class="user-area">
+      <span id="currentUser">{{ user.username }} さん</span>
+      <form method="post" action="/api/auth/logout">
+        <button id="logoutBtn" type="submit">ログアウト</button>
+      </form>
+    </div>
+    {% endif %}
+  </header>
+
+  {% if not user %}
+  <!-- ログイン画面（未ログイン時に表示するフォーム） --- (※3) -->
+  <div id="authArea" class="auth-area">
+    <form id="loginForm" class="login-card"
+          method="post" action="/api/auth/login">
+      <h2>ログイン</h2>
+      <input id="usernameInput" name="username" placeholder="ユーザー名"
+             autocomplete="username">
+      <input id="passwordInput" name="password" type="password"
+             placeholder="パスワード" autocomplete="current-password">
+      <button id="loginBtn" type="submit">ログイン</button>
+      <p id="authMessage" class="auth-message">
+        {% if login_error %}
+        ユーザー名またはパスワードが正しくありません
+        {% endif %}
+      </p>
+    </form>
+    <!-- ユーザー登録フォーム（登録するとそのままログインする） --- (※4) -->
+    <form id="signupForm" class="login-card"
+          method="post" action="/api/auth/signup">
+      <h2>ユーザー登録</h2>
+      <input id="signupUsernameInput" name="username" placeholder="ユーザー名"
+             autocomplete="username">
+      <input id="signupPasswordInput" name="password" type="password"
+             placeholder="パスワード" autocomplete="new-password">
+      <input id="inviteCodeInput" name="invite_code" type="password"
+             placeholder="招待コード" autocomplete="off">
+      <button id="signupBtn" type="submit">登録する</button>
+      <p id="signupMessage" class="auth-message">
+        {% if invite_error %}
+        招待コードが正しくありません
+        {% elif signup_error %}
+        このユーザー名は既に使われています
+        {% endif %}
+      </p>
+    </form>
+  </div>
+  {% else %}
+  <!-- 記録画面（ログイン後に表示） --- (※5) -->
+  <div id="appArea" class="app-area">
+    <form id="recordForm" class="record-form">
+      <div class="form-row">
+        <input id="dateInput" type="date" required>
+        <input id="foodInput" class="food-input" maxlength="100"
+               placeholder="食べ物の名前" required>
+      </div>
+      <div class="form-row">
+        <button id="estimateBtn" type="submit">AIで推定して記録</button>
+      </div>
+      <p id="recordMessage" class="record-message"></p>
+    </form>
+    <p class="total">合計 <span id="totalCalories">0</span> kcal</p>
+    <ul id="recordList" class="record-list"></ul>
+  </div>
+  {% endif %}
+
+  <!-- ESモジュールとしてJavaScriptを読み込む --- (※6) -->
+  <script type="module" src="/static/main.js"></script>
+</body>
+</html>

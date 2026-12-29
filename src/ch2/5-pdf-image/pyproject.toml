@@ -1,0 +1,8 @@
+[project]
+name = "pdf-image"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "llm-ai-api>=0.6.0",
+    "pypdf>=5.0.0",
+]

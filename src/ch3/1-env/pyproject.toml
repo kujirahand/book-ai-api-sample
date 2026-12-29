@@ -1,0 +1,10 @@
+[project]
+name = "1-env"
+version = "0.1.0"
+description = "AI Web App Sample"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "llm-ai-api>=0.6.0",
+    "uvicorn>=0.30.0",
+]

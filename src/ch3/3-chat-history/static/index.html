@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIチャットアシスタント</title>
+  <!-- 画面の装飾スタイルを読み込む --- (※1) -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="chat-container">
+    <header>
+      <h1>AIチャットアシスタント</h1>
+      <!-- 会話履歴をリセットするボタン --- (※2) -->
+      <button id="clearBtn">会話をリセット</button>
+    </header>
+
+    <!-- メッセージを表示するチャットログ領域 --- (※3) -->
+    <div id="chatLog" class="chat-log"></div>
+
+    <!-- 入力フォーム領域 --- (※4) -->
+    <div class="input-area">
+      <textarea
+        id="userInput"
+        placeholder="メッセージを入力... (Shift+Enterで改行)"
+        aria-label="メッセージ入力"
+      ></textarea>
+      <button id="sendBtn">送信</button>
+    </div>
+  </div>
+
+  <!-- チャット処理のJavaScriptを読み込む --- (※5) -->
+  <script src="/static/chat.js"></script>
+</body>
+</html>

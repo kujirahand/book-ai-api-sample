@@ -1,0 +1,19 @@
+# ai-appプロジェクトのREADME
+
+このプロジェクトは、ローカルLLM（LM StudioまたはStrata）を、統一ライブラリ`llm-ai-api`から呼び出すサンプルです。
+
+## ファイル構成
+
+- `hello_local.py` : 自分のPCで動くローカルLLMにメッセージを送るスクリプト
+
+## 使い方
+
+1. LM StudioまたはStrataを起動し、ローカルサーバーを動かします。
+2. `hello_local.py`の`MODEL`を、使うサーバーとモデル名に書き換えます。
+3. 次のコマンドで実行します。
+
+```bash
+uv run python hello_local.py
+```
+
+接続先は自分のPCのローカルサーバーなので、APIキーの環境変数は不要です。

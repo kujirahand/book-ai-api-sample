@@ -1,0 +1,7 @@
+# 環境変数ファイルを除外
+.env
+# 仮想環境を除外
+.venv
+# プログラムの実行結果ファイル
+report_summary.md
+receipt_data.txt

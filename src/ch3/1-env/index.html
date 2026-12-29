@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>AIカロリーチェッカー</title>
+</head>
+<body>
+  <h1>AIカロリーチェッカー</h1>
+  <p>料理名を入力すると、AIが推定カロリーを調べます。</p>
+
+  <input type="text" id="dishInput" value="カレーライス">
+  <button id="checkBtn">調べる</button>
+
+  <div id="result" style="margin-top: 12px; background: #f0f0f0;">
+    ここに結果が表示されます
+  </div>
+
+  <script>
+    const checkBtn = document.getElementById("checkBtn");
+    const dishInput = document.getElementById("dishInput");
+    const resultDiv = document.getElementById("result");
+
+    // ボタンのクリックイベントを登録する --- (※1)
+    checkBtn.addEventListener("click", async () => {
+      const dish = dishInput.value.trim();
+      if (!dish) return;
+
+      resultDiv.textContent = "AIが計算中です...";
+
+      try {
+        // FastAPIのカロリー推定APIを呼び出す --- (※2)
+        const url = `/api/calorie?dish=${encodeURIComponent(dish)}`;
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const data = await response.json();
+
+        // 取得した結果を画面に反映する --- (※3)
+        resultDiv.textContent = `${data.dish}: ${data.calorie}`;
+      } catch (error) {
+        resultDiv.textContent = `エラーが発生しました (${error.message})`;
+      }
+    });
+  </script>
+</body>
+</html>

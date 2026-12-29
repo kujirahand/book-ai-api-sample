@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Web API テスト画面</title>
+</head>
+<body>
+  <h1>AI Web API テスト画面</h1>
+  <p>質問を入力して「送信」ボタンをクリックしてください。</p>
+
+  <textarea id="promptInput" rows="3" cols="50">Pythonの特徴を教えて</textarea>
+  <br>
+  <button id="sendBtn">送信</button>
+
+  <div id="result" style="margin-top: 12px; padding: 10px; background: #eee;">
+    ここに結果が表示されます
+  </div>
+
+  <script>
+    const sendBtn = document.getElementById("sendBtn");
+    const promptInput = document.getElementById("promptInput");
+    const resultDiv = document.getElementById("result");
+
+    // ボタンのクリックイベントを登録する --- (※1)
+    sendBtn.addEventListener("click", async () => {
+      const prompt = promptInput.value.trim();
+      resultDiv.textContent = "AIが回答を生成中です...";
+
+      try {
+        // POSTリクエストでJSONデータを送信する --- (※2)
+        const response = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt: prompt })
+        });
+
+        const data = await response.json();
+
+        // レスポンスの成否を判定して結果を表示する --- (※3)
+        if (response.ok) {
+          resultDiv.textContent = `${data.answer} (${data.model})`;
+        } else {
+          const msg = data.detail?.[0]?.msg || JSON.stringify(data.detail);
+          resultDiv.textContent = `エラー: ${msg}`;
+        }
+      } catch (error) {
+        resultDiv.textContent = `通信エラー: ${error.message}`;
+      }
+    });
+  </script>
+</body>
+</html>

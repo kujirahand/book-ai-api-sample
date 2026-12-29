@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>マイエディタ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ほかの場所から呼び出して使うアイコンの部品 -->
+  <svg hidden>
+    <symbol id="i-new" viewBox="0 0 24 24">
+      <path d="M13 3H6v18h12V8zM13 3v5h5M12 12v6M9 15h6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24">
+      <path d="M13 3H6v18h12V8zM13 3v5h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24">
+      <path d="M3 6h6l2 2h10v11H3z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <path d="M16 16l5 5M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
+
+  <!-- 左側のファイルビュー -->
+  <aside id="sidebar">
+    <div id="actions">
+      <button id="newBtn" disabled>
+        <svg><use href="#i-new"/></svg>新規</button>
+      <button id="openBtn" disabled>
+        <svg><use href="#i-file"/></svg>開く</button>
+      <button id="folderBtn" disabled>
+        <svg><use href="#i-folder"/></svg>フォルダ</button>
+    </div>
+    <h2>編集中</h2>
+    <div id="docList"></div>
+    <h2 id="folderName">フォルダ</h2>
+    <div id="tree">
+      <p class="hint">上のボタンでフォルダを開くとファイルが並びます</p>
+    </div>
+  </aside>
+
+  <!-- 右側の編集エリア -->
+  <main>
+    <header>
+      <span id="fileName"></span>
+      <span id="dirty"></span>
+      <form id="findForm">
+        <input id="keyword" placeholder="検索" aria-label="検索">
+        <button id="findBtn" type="submit" title="次を検索" disabled>
+          <svg><use href="#i-search"/></svg></button>
+      </form>
+      <button id="saveBtn" disabled>保存</button>
+    </header>
+    <div id="pages"></div>
+    <div id="aibar">
+      <span id="target"></span>
+      <select id="rewriteStyle" aria-label="書き直しの方針">
+        <option>分かりやすく書き直す</option>
+        <option>丁寧な文にする</option>
+        <option>短くまとめる</option>
+        <option>誤字脱字を直す</option>
+      </select>
+      <button id="rewriteBtn" disabled>✨ AIリライト</button>
+    </div>
+    <footer>
+      <span id="message"></span>
+      <span id="position"></span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

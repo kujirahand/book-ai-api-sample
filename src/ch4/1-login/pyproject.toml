@@ -1,0 +1,16 @@
+[project]
+name = "ai-chat-auth"
+version = "0.1.0"
+description = "会員制カロリー管理アプリ（Web登録・JSON保存・セッション認証）"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "bcrypt>=4.2.0",
+    "itsdangerous>=2.2.0",
+    "jinja2>=3.1.0",
+    "python-multipart>=0.0.9",
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+    "llm-ai-api>=0.6.0",
+]

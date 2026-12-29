@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カロリー管理アプリ</title>
+  <!-- 画面の装飾スタイルを読み込む --- (※1) -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- ヘッダー：ログイン中のユーザー名とログアウトボタン --- (※2) -->
+  <header>
+    <h1>カロリー管理アプリ</h1>
+    <div id="userArea" class="user-area" hidden>
+      <span id="currentUser"></span>
+      <button id="logoutBtn">ログアウト</button>
+    </div>
+  </header>
+
+  <!-- ログイン画面（未ログイン時に表示） --- (※3) -->
+  <div id="authArea" class="auth-area">
+    <form id="loginForm" class="login-card">
+      <h2>ログイン</h2>
+      <input id="usernameInput" placeholder="ユーザー名"
+             autocomplete="username">
+      <input id="passwordInput" type="password" placeholder="パスワード"
+             autocomplete="current-password">
+      <button id="loginBtn" type="submit">ログイン</button>
+      <p id="authMessage" class="auth-message"></p>
+    </form>
+  </div>
+
+  <!-- 記録画面（ログイン後に表示） --- (※4) -->
+  <div id="appArea" class="app-area" hidden>
+    <form id="recordForm" class="record-form">
+      <div class="form-row">
+        <input id="dateInput" type="date" required>
+        <input id="foodInput" class="food-input" maxlength="100"
+               placeholder="食べ物の名前" required>
+      </div>
+      <div class="form-row">
+        <button id="estimateBtn" type="submit">AIで推定して記録</button>
+      </div>
+      <p id="recordMessage" class="record-message"></p>
+    </form>
+    <p class="total">合計 <span id="totalCalories">0</span> kcal</p>
+    <ul id="recordList" class="record-list"></ul>
+  </div>
+
+  <!-- ESモジュールとしてJavaScriptを読み込む --- (※5) -->
+  <script type="module" src="/static/main.js?ver=3"></script>
+</body>
+</html>

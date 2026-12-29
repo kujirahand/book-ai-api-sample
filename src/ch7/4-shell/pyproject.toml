@@ -1,0 +1,21 @@
+[project]
+name = "ai-shell-python"
+version = "0.1.0"
+description = "AIの利用を前提にした自分専用のシェル"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "llm-ai-api>=0.6.5,<0.7",
+    "rich>=15,<16",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]

@@ -1,0 +1,6 @@
+.env
+.venv/
+inquiry.json
+feedback-result.json
+feedback-chart.png
+feedback-report.md
