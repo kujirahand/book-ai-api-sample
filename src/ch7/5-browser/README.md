@@ -8,8 +8,8 @@ Windows、macOS、Linuxで動くように作っています。
 [uv](https://docs.astral.sh/uv/)が必要です。
 
 ```sh
-uv run mini_browser.py
-uv run mini_browser.py https://www.python.org/   # 開くページを指定する場合
+uv run python mini_browser.py
+uv run python mini_browser.py https://www.python.org/   # 開くページを指定する場合
 ```
 
 ## 使い方

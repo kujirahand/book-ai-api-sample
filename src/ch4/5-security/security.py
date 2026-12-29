@@ -11,6 +11,9 @@ import store
 # 本番環境では必ず環境変数 SECRET_KEY で強い秘密鍵を指定すること
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-change-in-production")
 
+# HTTPSの通信だけでCookieを送るか（公開先では 1 を指定する）
+HTTPS_ONLY = os.getenv("HTTPS_ONLY") == "1"
+
 # ユーザー登録を許可する招待コード（未設定や空文字なら登録不可）
 INVITE_CODE = os.getenv("INVITE_CODE", "")
 
@@ -19,14 +22,23 @@ def verify_invite_code(code: str) -> bool:
     """入力された招待コードが環境変数の値と一致するか検証する"""
     if not INVITE_CODE:
         return False
-    return secrets.compare_digest(code, INVITE_CODE)
+    # 日本語などが入力されても比較できるようにバイト列へ変換する
+    return secrets.compare_digest(
+        code.encode("utf-8"), INVITE_CODE.encode("utf-8")
+    )
+
 
 # パスワードのハッシュ化まわり --- (※2)
+# bcrypt が扱えるパスワードの上限（バイト数）
+MAX_PASSWORD_BYTES = 72
 
 
 def get_password_hash(password: str) -> str:
     """パスワードをbcryptでハッシュ化する"""
-    hashed = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
+    data = password.encode("utf-8")
+    if len(data) > MAX_PASSWORD_BYTES:
+        raise ValueError("パスワードが長すぎます（72バイトまで）")
+    hashed = bcrypt.hashpw(data, bcrypt.gensalt())
     return hashed.decode("utf-8")
 
 

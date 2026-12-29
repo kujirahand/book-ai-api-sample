@@ -5,12 +5,14 @@ from fastapi import Depends, FastAPI, Form, HTTPException, Request, status
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel, Field
 from starlette.middleware.sessions import SessionMiddleware
 
 import ai_client
 import store
-from rate_limit import limit_requests
+from rate_limit import limit_auth_requests, limit_estimate
 from security import (
+    HTTPS_ONLY,
     SECRET_KEY,
     get_current_user,
     verify_invite_code,
@@ -33,10 +35,12 @@ app = FastAPI(
 )
 
 # セッション（署名つきCookie）を使えるようにする --- (※2)
-app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY)
+app.add_middleware(
+    SessionMiddleware, secret_key=SECRET_KEY, https_only=HTTPS_ONLY
+)
 
-# ログインやAI呼び出しの回数を制限する
-app.middleware("http")(limit_requests)
+# ログインとユーザー登録の回数を制限する
+app.middleware("http")(limit_auth_requests)
 
 # 静的ファイルフォルダをマウントする
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
@@ -71,7 +75,11 @@ def signup(
     """招待コードを検証してユーザーを登録しログイン状態にする"""  # --- (※4)
     if not verify_invite_code(invite_code):
         return RedirectResponse("/?invite_error=1", status_code=303)
-    user = store.add_user(username, password)
+    try:
+        user = store.add_user(username, password)
+    except ValueError:
+        # パスワードが長すぎるときはエラー表示つきで画面へ戻す
+        return RedirectResponse("/?password_error=1", status_code=303)
     # ユーザー名が重複していればエラー表示つきで画面へ戻す
     if user is None:
         return RedirectResponse("/?signup_error=1", status_code=303)
@@ -87,13 +95,22 @@ def logout(request: Request):
     return RedirectResponse("/", status_code=303)
 
 
+class EstimateRequest(BaseModel):
+    """カロリー推定で受け取る入力の形式と文字数の上限"""
+
+    food: str = Field(min_length=1, max_length=100)
+    date: datetime.date
+
+
 @app.post("/api/estimate")
 def estimate_and_record(
-    req: dict, current_user: dict = Depends(get_current_user)
+    req: EstimateRequest, current_user: dict = Depends(get_current_user)
 ):
     """AIでカロリーを推定して記録しその日の一覧と合計を返す"""  # --- (※6)
-    food = req["food"]
-    day = req["date"]
+    # ログイン済みで入力も正しいリクエストだけを数える
+    limit_estimate()
+    food = req.food
+    day = req.date.isoformat()
     try:
         calories = ai_client.estimate_calories(food)
     except Exception:
@@ -137,6 +154,7 @@ def read_index(request: Request):
         "user": user,
         "login_error": request.query_params.get("error") == "1",
         "signup_error": request.query_params.get("signup_error") == "1",
+        "password_error": request.query_params.get("password_error") == "1",
         "invite_error": request.query_params.get("invite_error") == "1",
     }
     return templates.TemplateResponse(request, "index.html", context)

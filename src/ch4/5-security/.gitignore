@@ -2,6 +2,7 @@
 .venv/
 users.json
 records.json
+users.json.tmp
 records.json.tmp
 __pycache__/
 .pytest_cache/

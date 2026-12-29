@@ -24,7 +24,10 @@ def estimate_calories(food: str) -> int:
     with llm(DEFAULT_MODEL) as client:
         response = client.ask(prompt)
     # 応答のJSONを読み、calories が妥当な整数か検証する --- (※4)
-    data = json.loads(response)
+    # コードフェンス（```json と ```）で囲まれていれば取り除く
+    body = response.strip().removeprefix("```json")
+    body = body.removeprefix("```").removesuffix("```")
+    data = json.loads(body)
     calories = data["calories"]
     # bool は int の仲間なので、先に除外する
     if isinstance(calories, bool) or not isinstance(calories, int):

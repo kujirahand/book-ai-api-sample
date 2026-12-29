@@ -1,6 +1,7 @@
 """ログインと画面表示、ユーザー作成のテスト"""
 
 import create_user
+import database
 import security
 
 
@@ -53,3 +54,12 @@ def test_verify_password_rejects_overlong_password():
     """72バイトを超えるパスワードは、エラーでなく不一致として扱う --- (※5)"""
     hashed = security.get_password_hash("password123")
     assert security.verify_password("a" * 100, hashed) is False
+
+
+def test_create_user_rejects_overlong_password(monkeypatch, capsys):
+    """72バイトを超えるパスワードは、登録せずに理由を表示する"""
+    monkeypatch.setattr("sys.argv", ["create_user.py", "frank"])
+    monkeypatch.setattr("getpass.getpass", lambda prompt: "あ" * 25)
+    create_user.main()
+    assert "パスワードが長すぎます" in capsys.readouterr().out
+    assert database.find_user_by_name("frank") is None

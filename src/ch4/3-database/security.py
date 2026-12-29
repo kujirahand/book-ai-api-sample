@@ -15,11 +15,16 @@ ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # トークンの有効期限は24時間
 
 # パスワードのハッシュ化まわり --- (※2)
+# bcrypt が扱えるパスワードの上限（バイト数）
+MAX_PASSWORD_BYTES = 72
 
 
 def get_password_hash(password: str) -> str:
     """パスワードをbcryptでハッシュ化する"""
-    hashed = bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt())
+    data = password.encode("utf-8")
+    if len(data) > MAX_PASSWORD_BYTES:
+        raise ValueError("パスワードが長すぎます（72バイトまで）")
+    hashed = bcrypt.hashpw(data, bcrypt.gensalt())
     return hashed.decode("utf-8")
 
 

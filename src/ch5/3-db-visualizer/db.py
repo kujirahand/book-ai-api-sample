@@ -15,8 +15,9 @@ MAX_ROWS = 200
 
 def open_readonly(path) -> sqlite3.Connection:
     """データベースを読み取り専用で開く""" # --- (※2)
-    abs_path = Path(path).resolve()
-    conn = sqlite3.connect(f"file:{abs_path}?mode=ro", uri=True)
+    # パスに「?」や「#」があっても正しく開けるようにURIへ変換する
+    uri = Path(path).resolve().as_uri()
+    conn = sqlite3.connect(f"{uri}?mode=ro", uri=True)
     # 列名でアクセスできるようにする
     conn.row_factory = sqlite3.Row
     return conn

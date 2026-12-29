@@ -17,11 +17,13 @@ def test_validation_error():
     """不正なリクエストで422が返ることを確認する""" # --- (※3)
     res_empty = client.post("/api/chat", json={"messages": []})
     assert res_empty.status_code == 422
-    res_role = client.post(
-        "/api/chat",
-        json={"messages": [{"role": "invalid", "content": "テスト"}]},
-    )
-    assert res_role.status_code == 422
+    # 定義外の役割と、AIへの指示に使うsystemは受け付けない
+    for role in ("invalid", "system"):
+        res_role = client.post(
+            "/api/chat",
+            json={"messages": [{"role": role, "content": "テスト"}]},
+        )
+        assert res_role.status_code == 422
     res_model = client.post(
         "/api/chat",
         json={

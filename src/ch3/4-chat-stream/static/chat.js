@@ -48,7 +48,9 @@ async function sendMessage() {
         scrollToBottom();
       } else if (data.error) {
         aiContentDiv.textContent = `エラー: ${data.error}`;
-        throw new Error(data.error);
+        // 失敗したターンの発言を履歴から取り除いて終了する
+        chatHistory.pop();
+        return;
       }
     }
 

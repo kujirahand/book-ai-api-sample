@@ -9,5 +9,5 @@ dependencies = [
     "keyring>=25.0",
 ]
 
-# パッケージ化に使う PyInstaller は配布時にだけ別途インストールする
-# (例) uv pip install pyinstaller
+# パッケージ化に使う PyInstaller は依存に含めず実行時だけ一時的に追加する
+# (例) uv run --with pyinstaller pyinstaller main.py

@@ -52,6 +52,8 @@
       <p id="signupMessage" class="auth-message">
         {% if invite_error %}
         招待コードが正しくありません
+        {% elif password_error %}
+        パスワードが長すぎます（72バイトまで）
         {% elif signup_error %}
         このユーザー名は既に使われています
         {% endif %}

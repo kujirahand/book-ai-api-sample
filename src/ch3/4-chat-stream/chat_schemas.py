@@ -7,9 +7,9 @@ from chat_config import ALLOWED_MODELS, DEFAULT_MODEL
 
 # 1件のチャットメッセージを表すクラス --- (※1)
 class ChatMessage(BaseModel):
-    role: Literal["user", "assistant", "system"] = Field(
+    role: Literal["user", "assistant"] = Field(
         ...,
-        description="発言者の役割（user, assistant, system）",
+        description="発言者の役割（user, assistant）",
     )
     content: str = Field(
         ...,

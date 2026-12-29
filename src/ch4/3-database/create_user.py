@@ -20,7 +20,12 @@ def main() -> None:
     username = sys.argv[1]
     # getpass は、入力した文字を画面に表示しない
     password = getpass.getpass("パスワード: ")
-    user = add_user(username, password)
+    try:
+        user = add_user(username, password)
+    except ValueError as e:
+        # パスワードが長すぎるときは理由を表示して終える
+        print(e)
+        return
     if user is None:
         print("このユーザー名は既に使われています")
     else:

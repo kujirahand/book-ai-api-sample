@@ -62,12 +62,13 @@ def test_validation_error():
     )
     assert res_empty.status_code == 422
 
-    # 不正なroleが指定された場合
-    res_role = client.post(
-        "/api/chat/stream",
-        json={"messages": [{"role": "invalid", "content": "テスト"}]},
-    )
-    assert res_role.status_code == 422
+    # 許可していないroleが指定された場合（AIへの指示に使うsystemを含む）
+    for role in ("invalid", "system"):
+        res_role = client.post(
+            "/api/chat/stream",
+            json={"messages": [{"role": role, "content": "テスト"}]},
+        )
+        assert res_role.status_code == 422
 
     # 許可されていないモデルが指定された場合
     res_model = client.post(

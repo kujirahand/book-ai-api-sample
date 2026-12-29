@@ -47,7 +47,7 @@ uv run uvicorn main:app --reload
 
 (※3)では、関数database.create_userの戻り値をそのまま返しています。関数database.create_userは、内部でUNIQUE制約違反（sqlite3.IntegrityError）を検知すると「None」を返すため、同じユーザー名が既に登録されている場合は関数add_userも「None」を返します。
 
-(※4)の関数mainでは、コマンドライン引数からユーザー名を受け取り、標準ライブラリのgetpassモジュール（関数getpass）でパスワードを画面に表示させずに入力させます。関数add_userを呼び出して登録し、結果のメッセージを出力します。
+(※4)の関数mainでは、コマンドライン引数からユーザー名を受け取り、標準ライブラリのgetpassモジュール（関数getpass）でパスワードを画面に表示させずに入力させます。関数add_userを呼び出して登録し、結果のメッセージを出力します。パスワードが72バイトを超えるときは、登録せずに理由を表示します。
 
 ## アプリを組み立てるmain.py
 
@@ -73,7 +73,7 @@ uv run uvicorn main:app --reload
 
 (※1)では、JWTの署名に使う秘密鍵「SECRET_KEY」、署名方式「ALGORITHM」（HS256）、有効期限「ACCESS_TOKEN_EXPIRE_MINUTES」（24時間）を設定しています。秘密鍵は環境変数「JWT_SECRET_KEY」から読み込み、未設定時は開発用の仮の値を使います。本番運用時は必ず推測されにくい強い秘密鍵を設定してください。
 
-(※2)では、2節と同じくbcryptを使ってパスワードをハッシュ化する関数get_password_hashと、入力パスワードを照合する関数verify_passwordを定義しています。
+(※2)では、2節と同じくbcryptを使ってパスワードをハッシュ化する関数get_password_hash（72バイトを超えるとValueErrorを発生）と、入力パスワードを照合する関数verify_passwordを定義しています。
 
 (※3)の関数create_access_tokenでは、ログイン済みの証明となるJWTを発行します。現在のUTC時刻に24時間を足した有効期限「exp」、ユーザーIDの「sub」、ユーザー名「username」をペイロードにまとめ、関数jwt.encodeで秘密鍵を使って署名したトークン文字列を返します。
 
