@@ -102,3 +102,18 @@ def test_verify_password_rejects_overlong_password():
     """72バイトを超えるパスワードは、エラーでなく不一致として扱う --- (※8)"""
     hashed = security.get_password_hash("password123")
     assert security.verify_password("a" * 100, hashed) is False
+
+
+def test_signup_overlong_password_redirects_with_error(client):
+    """日本語25文字（75バイト）のパスワードは、エラー付きで画面へ戻る"""
+    response = client.post(
+        "/api/auth/signup",
+        data={"username": "frank", "password": "あ" * 25},
+        follow_redirects=False,
+    )
+    assert response.status_code == 303
+    assert response.headers["location"] == "/?password_error=1"
+    assert "パスワードが長すぎます" in client.get("/?password_error=1").text
+    assert store.find_user_by_name("frank") is None
+    # 上限ちょうどの72バイトなら登録できる
+    assert store.add_user("frank", "あ" * 24) is not None

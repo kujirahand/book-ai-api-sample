@@ -21,7 +21,7 @@ app = FastAPI(title="AI Chat with History")
 
 # 1件のメッセージを表すクラス --- (※3)
 class ChatMessage(BaseModel):
-    role: Literal["user", "assistant", "system"]
+    role: Literal["user", "assistant"]
     content: str = Field(..., min_length=1, max_length=4000)
 
 

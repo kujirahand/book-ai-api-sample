@@ -6,7 +6,7 @@
 
 | 節 | サンプル | 内容 |
 |---|---|---|
-| 1節 | [pywebview_hello.py](pywebview_hello.py) | ウィンドウを表示する最初のプログラム |
+| 1節 | [1-pywebview/pywebview_hello.py](1-pywebview/pywebview_hello.py) | ウィンドウを表示する最初のプログラム |
 | 1節 | [1-pywebview](1-pywebview/) | 質問への回答とファイルの要約ができるAIデスクトップアシスタント |
 | 2節 | [2-rpg-game](2-rpg-game/) | AIのNPCと会話できるRPGゲーム |
 | 3節 | [3-db-visualizer](3-db-visualizer/) | 日本語で質問できるデータベース可視化アプリ |

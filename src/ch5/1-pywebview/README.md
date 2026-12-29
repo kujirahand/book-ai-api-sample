@@ -7,6 +7,7 @@
 | ファイル | 説明 |
 |---|---|
 | [main.py](main.py) | ウィンドウを表示し、画面とPythonの処理をつなぐアプリの本体 |
+| [pywebview_hello.py](pywebview_hello.py) | 最小限のウィンドウを表示する、最初に試すプログラム |
 | [ai_client.py](ai_client.py) | 質問への回答と文章の要約をAIに依頼する処理 |
 | [static/index.html](static/index.html) | 画面の骨組み |
 | [static/main.js](static/main.js) | ボタンの操作を受け取り、Pythonの処理を呼び出す画面側の処理 |

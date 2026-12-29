@@ -48,7 +48,11 @@
              placeholder="パスワード" autocomplete="new-password">
       <button id="signupBtn" type="submit">登録する</button>
       <p id="signupMessage" class="auth-message">
-        {% if signup_error %}このユーザー名は既に使われています{% endif %}
+        {% if password_error %}
+        パスワードが長すぎます（72バイトまで）
+        {% elif signup_error %}
+        このユーザー名は既に使われています
+        {% endif %}
       </p>
     </form>
   </div>

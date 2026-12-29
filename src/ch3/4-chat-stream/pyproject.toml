@@ -10,3 +10,7 @@ dependencies = [
     "httpx>=0.27.0",
     "llm-ai-api>=0.6.0",
 ]
+
+[tool.pytest.ini_options]
+# 親フォルダのpytest設定に影響されず、このフォルダのmain.pyを読み込めるようにする
+pythonpath = ["."]

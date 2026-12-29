@@ -59,7 +59,11 @@ def signup(
     password: str = Form(...),
 ):
     """フォームの入力でユーザーを登録しログイン状態にする"""  # --- (※4)
-    user = store.add_user(username, password)
+    try:
+        user = store.add_user(username, password)
+    except ValueError:
+        # パスワードが長すぎるときはエラー表示つきで画面へ戻す
+        return RedirectResponse("/?password_error=1", status_code=303)
     # ユーザー名が重複していればエラー表示つきで画面へ戻す
     if user is None:
         return RedirectResponse("/?signup_error=1", status_code=303)
@@ -125,5 +129,6 @@ def read_index(request: Request):
         "user": user,
         "login_error": request.query_params.get("error") == "1",
         "signup_error": request.query_params.get("signup_error") == "1",
+        "password_error": request.query_params.get("password_error") == "1",
     }
     return templates.TemplateResponse(request, "index.html", context)

@@ -19,7 +19,11 @@ async def fetch_answer(question: str) -> str:
     async with httpx.AsyncClient(timeout=60) as client:
         response = await client.post(
             f"{BASE_URL}/api/ask", json={"question": question})
-    data = response.json()
+    # HTMLのエラー画面など、JSONでない応答もサーバーのエラーとして扱う
+    try:
+        data = response.json()
+    except ValueError:
+        raise ApiError("サーバーエラーです")
     # 200以外ならサーバーのエラーメッセージを取り出す --- (※4)
     if response.status_code != 200:
         detail = data.get("detail")

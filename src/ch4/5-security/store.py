@@ -7,7 +7,16 @@ from security import get_password_hash
 # ユーザー情報と食事記録の保存先 --- (※1)
 USERS_FILE = Path(__file__).parent / "users.json"
 RECORDS_FILE = Path(__file__).parent / "records.json"
+users_lock = Lock()
 records_lock = Lock()
+
+
+def save_json(path: Path, data: list | dict) -> None:
+    """一時ファイルへの書き込みが完了してから保存先を置き換える"""
+    temporary = path.with_suffix(".json.tmp")
+    text = json.dumps(data, ensure_ascii=False, indent=2)
+    temporary.write_text(text, encoding="utf-8")
+    temporary.replace(path)
 
 
 def load_users() -> list[dict]:
@@ -52,13 +61,7 @@ def add_record(user_id: int, date: str, food: str, calories: int) -> dict:
             "calories": calories,
         }
         records.setdefault(str(user_id), []).append(record)
-        # 書き込みが完了してから保存先を置き換える
-        temporary = RECORDS_FILE.with_suffix(".json.tmp")
-        temporary.write_text(
-            json.dumps(records, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
-        temporary.replace(RECORDS_FILE)
+        save_json(RECORDS_FILE, records)
     return record
 
 
@@ -70,17 +73,17 @@ def list_records(user_id: int, date: str) -> list[dict]:
 
 def add_user(username: str, password: str) -> dict | None:
     """ユーザーを users.json に追加する（重複時は None）"""  # --- (※5)
-    users = load_users()
-    # ユーザー名が重複していれば None を返す
-    if any(u["username"] == username for u in users):
-        return None
-    # IDは、既にあるIDの最大値の次の番号にする
-    user = {
-        "id": max((u["id"] for u in users), default=0) + 1,
-        "username": username,
-        "hashed_password": get_password_hash(password),
-    }
-    users.append(user)
-    text = json.dumps(users, ensure_ascii=False, indent=2)
-    USERS_FILE.write_text(text, encoding="utf-8")
+    with users_lock:
+        users = load_users()
+        # ユーザー名が重複していれば None を返す
+        if any(u["username"] == username for u in users):
+            return None
+        # IDは、既にあるIDの最大値の次の番号にする
+        user = {
+            "id": max((u["id"] for u in users), default=0) + 1,
+            "username": username,
+            "hashed_password": get_password_hash(password),
+        }
+        users.append(user)
+        save_json(USERS_FILE, users)
     return user

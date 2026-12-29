@@ -7,3 +7,9 @@ dependencies = [
     "pywebview>=5.0",
     "llm-ai-api>=0.6.0",
 ]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
