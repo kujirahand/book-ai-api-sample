@@ -1,4 +1,4 @@
-# 5-openrouter
+# 4-openrouter
 
 統一ライブラリ`llm-ai-api`を使って、OpenRouter経由でAIモデルを呼び出すサンプルです。
 
