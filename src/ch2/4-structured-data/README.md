@@ -2,6 +2,20 @@
 
 2章4節「JSON形式でAIの返答を受け取ろう/データを視覚化しよう」のサンプルプログラムです。ここでは、書籍の本文に全文を載せていない「extract_json.py」「inquiry_csv.py」「visualize_report.py」の内容を詳しく解説します。「inquiry_config.py」と「structured_pydantic.py」は、書籍の本文をご覧ください。
 
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [extract_json.py](extract_json.py) | 1件の問い合わせをAIで分類し、JSON形式で保存するプログラム |
+| [structured_pydantic.py](structured_pydantic.py) | 複数の問い合わせをまとめて分類し、Pydanticで検証して保存するプログラム |
+| [visualize_report.py](visualize_report.py) | 保存した分類結果を集計し、グラフとレポートを作るプログラム（APIキーは不要） |
+| [inquiry_config.py](inquiry_config.py) | モデル名やシステムプロンプトなど、AIの呼び出しに関する設定 |
+| [inquiry_csv.py](inquiry_csv.py) | CSVファイルから問い合わせを読み込む処理 |
+| [feedback.csv](feedback.csv) | 練習用の問い合わせデータ |
+| [.gitignore](.gitignore) | Gitの管理から外すファイルの指定 |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
+
 ## 実行方法
 
 環境変数「OPENROUTER_API_KEY」にOpenRouterのAPIキーを設定してから、このフォルダで次のコマンドを順に実行します。

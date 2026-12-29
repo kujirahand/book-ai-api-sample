@@ -2,6 +2,19 @@
 
 7章2節「AI APIを組み込んだiOS/Androidアプリを作ろう」のサンプルプログラムです。ここでは、プログラムの内容を詳しく解説します。スマートフォンで動かす手順については、書籍の本文をご覧ください。
 
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [server/main.py](server/main.py) | アプリからの質問を受け取り、AIの回答を返すサーバー |
+| [app/src/main.py](app/src/main.py) | 質問を入力して回答を表示する、Fletで作ったスマートフォンアプリ |
+| [prompt-1-server.md](prompt-1-server.md) | サーバーの作成をAIエージェントに依頼するプロンプト |
+| [prompt-2-app.md](prompt-2-app.md) | アプリの作成をAIエージェントに依頼するプロンプト |
+| [server/pyproject.toml](server/pyproject.toml) | サーバーの設定と、使用するライブラリの一覧 |
+| [server/uv.lock](server/uv.lock) | サーバーのライブラリのバージョンを固定するファイル |
+| [app/pyproject.toml](app/pyproject.toml) | アプリの設定と、使用するライブラリの一覧 |
+| [app/uv.lock](app/uv.lock) | アプリのライブラリのバージョンを固定するファイル |
+
 ## 実行方法
 
 環境変数「OPENROUTER_API_KEY」にOpenRouterのAPIキーを設定してから、serverフォルダでサーバーを起動します。

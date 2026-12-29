@@ -54,3 +54,18 @@ uv run pytest
 - `mini_browser.py`: 画面(Textual)と通信(urllib.request)。
 
 テストは外部のサイトに接続しません。
+
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [mini_browser.py](mini_browser.py) | ブラウザの本体。画面の表示と、ページを取得する通信を担当する |
+| [browser_core.py](browser_core.py) | HTMLの解析、URLの解決、履歴の処理 |
+| [prompt-1-base.md](prompt-1-base.md) | 土台となるブラウザを作るプロンプト |
+| [prompt-2-read.md](prompt-2-read.md) | 長い記事を読みやすくするプロンプト |
+| [tests/](tests/) | 自動テスト |
+| [.gitignore](.gitignore) | Gitの管理から外すファイルの指定 |
+| [.python-version](.python-version) | 使用するPythonのバージョンの指定 |
+| [LICENSE](LICENSE) | ライセンス（MIT License） |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |

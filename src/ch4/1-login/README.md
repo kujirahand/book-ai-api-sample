@@ -2,6 +2,24 @@
 
 4章2節「会員制カロリー管理アプリを作ろう」のサンプルプログラムです。ここでは、書籍の本文に全文を載せていない「store.py」「static/index.html」「static/main.js」の内容を詳しく解説します。AIの呼び出し（ai_client.py）、認証（security.py）、アプリの組み立て（main.py）は、書籍の本文をご覧ください。
 
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [main.py](main.py) | 登録、ログイン、食事の記録などのエンドポイントをまとめたアプリの本体 |
+| [security.py](security.py) | パスワードのハッシュ化と、ログイン中のユーザーを特定する認証の処理 |
+| [store.py](store.py) | ユーザーと食事の記録をJSONファイルに読み書きする処理 |
+| [ai_client.py](ai_client.py) | AIに食べ物のカロリーを推定させる処理 |
+| [static/index.html](static/index.html) | ログイン画面と記録画面の骨組み |
+| [static/main.js](static/main.js) | 食事の記録と一覧表示を行う画面側の処理 |
+| [static/style.css](static/style.css) | 画面のデザイン |
+| [conftest.py](conftest.py) | 自動テストの共通設定（保存先を一時フォルダに変え、AIの呼び出しを模擬の関数に差し替える） |
+| [test_auth.py](test_auth.py) | ユーザー登録とログインの自動テスト |
+| [test_records.py](test_records.py) | カロリーの推定と記録の自動テスト |
+| [.gitignore](.gitignore) | Gitの管理から外すファイルの指定 |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
+
 ## 実行方法
 
 環境変数「OPENROUTER_API_KEY」にOpenRouterのAPIキーを設定してから、このフォルダで次のコマンドを実行します。

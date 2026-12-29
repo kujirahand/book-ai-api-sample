@@ -4,7 +4,11 @@
 
 ## ファイル構成
 
-- `hello_openrouter.py` : OpenRouter経由でClaudeにメッセージを送るプログラム
+| ファイル | 説明 |
+|---|---|
+| [hello_openrouter.py](hello_openrouter.py) | OpenRouter経由でClaudeにメッセージを送り、返答を表示するプログラム |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
 
 ## 環境変数の登録
 

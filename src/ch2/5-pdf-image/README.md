@@ -2,6 +2,19 @@
 
 2章5節「PDFや画像、文書ファイルをAIに解析させよう」のサンプルプログラムです。ここでは、書籍の本文に全文を載せていない「summarize_pdf.py」の内容を詳しく解説します。「test_pypdf.py」と「analyze_receipt.py」は、書籍の本文をご覧ください。
 
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [test_pypdf.py](test_pypdf.py) | PDFからテキストを抽出する基本のプログラム（APIキーは不要） |
+| [summarize_pdf.py](summarize_pdf.py) | PDFのテキストをAIで要約し、ファイルに保存するプログラム |
+| [analyze_receipt.py](analyze_receipt.py) | 領収書の画像から項目を抽出し、「receipt_data.txt」に保存するプログラム |
+| [sample_report.pdf](sample_report.pdf) | 要約の練習に使うPDF |
+| [receipt.png](receipt.png) | 読み取りの練習に使う領収書の画像 |
+| [.gitignore](.gitignore) | Gitの管理から外すファイルの指定 |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
+
 ## 実行方法
 
 環境変数「OPENROUTER_API_KEY」にOpenRouterのAPIキーを設定してから、このフォルダで次のコマンドを実行します。

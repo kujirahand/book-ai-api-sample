@@ -2,6 +2,17 @@
 
 3章2節「PythonでAI Web APIを作ろう」のサンプルプログラムです。ここでは、書籍の本文に全文を載せていない「test.html」の内容を詳しく解説します。そのほかのプログラムは、書籍の本文をご覧ください。
 
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [main.py](main.py) | 質問を受け取ってAIの回答を返すWeb API |
+| [test.html](test.html) | Web APIをブラウザから試すためのテスト用の画面 |
+| [test_api.py](test_api.py) | Web APIの自動テスト（一部のテストはAIを呼び出すため、APIキーが必要） |
+| [.gitignore](.gitignore) | Gitの管理から外すファイルの指定 |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
+
 ## 実行方法
 
 環境変数「OPENROUTER_API_KEY」にOpenRouterのAPIキーを設定してから、このフォルダで次のコマンドを実行します。

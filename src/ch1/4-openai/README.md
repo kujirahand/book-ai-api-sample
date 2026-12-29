@@ -4,7 +4,12 @@
 
 ## ファイル構成
 
-- `hello_openai.py` : OpenAIにメッセージを送るプログラム
+| ファイル | 説明 |
+|---|---|
+| [hello_openai.py](hello_openai.py) | OpenAIにメッセージを送り、返答を表示するプログラム |
+| [.python-version](.python-version) | 使用するPythonのバージョンの指定 |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
 
 ## 環境変数の登録
 

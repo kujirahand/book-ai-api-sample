@@ -2,6 +2,19 @@
 
 3章3節「AIとチャットできるWebアプリを作ろう (会話履歴を活かそう)」のサンプルプログラムです。ここでは、書籍の本文に掲載していない「test_chat.py」の内容を詳しく解説します。そのほかのプログラムは、書籍の本文をご覧ください。
 
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [main.py](main.py) | 会話履歴を受け取ってAIの返答を返すチャットAPI |
+| [static/index.html](static/index.html) | チャット画面の骨組み |
+| [static/chat.js](static/chat.js) | メッセージの送信と、会話履歴の管理 |
+| [static/style.css](static/style.css) | チャット画面のデザイン |
+| [test_chat.py](test_chat.py) | チャットAPIの自動テスト（APIキーは不要） |
+| [.gitignore](.gitignore) | Gitの管理から外すファイルの指定 |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
+
 ## テストの実行方法
 
 このフォルダで、次のコマンドを実行します。APIキーは必要ありません。
