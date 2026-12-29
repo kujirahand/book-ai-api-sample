@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIチャット（キー設定つき）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>AIチャット（キー設定つき）</h1>
+
+    <section class="card">
+      <h2>APIキーの設定</h2>
+      <input type="password" id="apiKey" autocomplete="off"
+        placeholder="ここにAPIキーを入力してください">
+      <div class="buttons">
+        <button id="saveBtn" disabled>キーを保存</button>
+        <button id="deleteBtn" class="sub" disabled>キーを削除</button>
+      </div>
+      <p id="keyStatus" class="status"></p>
+      <p class="note">
+        キーはOSの資格情報ストアに保存され、アプリには埋め込まれません。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>AIに質問</h2>
+      <textarea id="question" rows="4"
+        placeholder="ここに質問を入力してください"></textarea>
+      <div class="buttons">
+        <button id="askBtn" disabled>AIに質問する</button>
+      </div>
+      <p id="status" class="status"></p>
+      <div id="answer" class="answer"></div>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIデスクトップアシスタント</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>AIデスクトップアシスタント</h1>
+
+    <section class="card">
+      <label for="question">AIへの質問</label>
+      <textarea id="question" rows="4"
+        placeholder="ここに質問を入力してください"></textarea>
+      <div class="buttons">
+        <button id="askBtn" disabled>AIに質問する</button>
+        <button id="fileBtn" class="sub" disabled>
+          ファイルを選んで要約
+        </button>
+      </div>
+    </section>
+
+    <p id="status" class="status"></p>
+
+    <section class="card">
+      <h2>AIの回答</h2>
+      <div id="answer" class="answer"></div>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

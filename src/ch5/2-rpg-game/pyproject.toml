@@ -1,0 +1,9 @@
+[project]
+name = "ai-rpg-game"
+version = "0.1.0"
+description = "pywebviewで作るAI RPGゲーム"
+requires-python = ">=3.12"
+dependencies = [
+    "pywebview>=5.0",
+    "llm-ai-api>=0.6.0",
+]

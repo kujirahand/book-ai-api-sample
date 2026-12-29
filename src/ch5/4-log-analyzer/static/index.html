@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>アクセスログ解析</title>
+  <link rel="stylesheet" href="style.css">
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>アクセスログ解析</h1>
+      <button id="openBtn">ログファイルを開く</button>
+      <span id="fileName">(ファイル未選択)</span>
+    </header>
+    <p id="status" class="status"></p>
+
+    <section id="overview" class="overview"></section>
+
+    <section class="charts">
+      <div class="card">
+        <h2>ステータスの比率</h2>
+        <div class="chart-wrap"><canvas id="statusChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>時間帯別のアクセス数</h2>
+        <div class="chart-wrap"><canvas id="hourlyChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>URLランキング</h2>
+      <table id="topPaths"></table>
+    </section>
+
+    <section class="card">
+      <h2>AI診断</h2>
+      <button id="diagBtn">AIに診断してもらう</button>
+      <div id="report" class="report"></div>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

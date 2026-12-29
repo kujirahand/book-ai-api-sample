@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI RPG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>AI RPG</h1>
+
+    <section class="statusbar">
+      <span>場所: <b id="loc"></b></span>
+      <span>HP: <b id="hp"></b></span>
+      <span>所持金: <b id="gold"></b></span>
+      <span>持ち物: <b id="items"></b></span>
+    </section>
+
+    <section class="scene">
+      <img id="sceneImg" src="img/scene-village.jpg" alt="今いる場所の風景">
+    </section>
+
+    <section class="npcs">
+      <button class="npcBtn selected" data-npc="ミナ">
+        <img class="face" src="img/npc-mina-face.jpg" alt="">ミナ
+      </button>
+      <button class="npcBtn" data-npc="ゴルド">
+        <img class="face" src="img/npc-goldo-face.jpg" alt="">ゴルド
+      </button>
+      <button class="npcBtn" data-npc="トム">
+        <img class="face" src="img/npc-tom-face.jpg" alt="">トム
+      </button>
+    </section>
+
+    <section class="stage">
+      <img id="portrait" src="img/npc-mina.jpg" alt="選択中のNPCの姿">
+      <section id="log" class="log"></section>
+    </section>
+
+    <form id="talkForm" class="talk">
+      <input id="message" type="text"
+        placeholder="話しかける言葉を入力">
+      <button id="talkBtn" type="submit">話す</button>
+    </form>
+
+    <section class="actions">
+      <button class="actBtn" data-action="怪しい洞窟を調べる">
+        怪しい洞窟を調べる
+      </button>
+      <button class="actBtn" data-action="森を探索する">
+        森を探索する
+      </button>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

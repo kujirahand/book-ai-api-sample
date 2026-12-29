@@ -1,0 +1,19 @@
+# APIキーなどの秘密情報
+.env
+
+# Pythonの仮想環境とキャッシュ
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# サンプルの実行時に作られるデータ
+users.json
+records.json
+calorie.db
+chat.db
+todo.db
+
+# OSが作るファイル
+.DS_Store
+Thumbs.db

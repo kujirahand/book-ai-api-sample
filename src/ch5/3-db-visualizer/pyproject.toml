@@ -1,0 +1,9 @@
+[project]
+name = "db-visualizer"
+version = "0.1.0"
+description = "自然言語でDBに質問してグラフ化するツール"
+requires-python = ">=3.12"
+dependencies = [
+    "pywebview>=5.0",
+    "llm-ai-api>=0.6.0",
+]

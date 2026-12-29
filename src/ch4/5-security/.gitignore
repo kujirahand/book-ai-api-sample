@@ -1,0 +1,7 @@
+.env
+.venv/
+users.json
+records.json
+records.json.tmp
+__pycache__/
+.pytest_cache/

@@ -1,0 +1,13 @@
+[project]
+name = "ai-chat-keyring"
+version = "0.1.0"
+description = "利用者が入力したAPIキーをOSの資格情報ストアに保存するAIチャット"
+requires-python = ">=3.12"
+dependencies = [
+    "pywebview>=5.0",
+    "llm-ai-api>=0.6.0",
+    "keyring>=25.0",
+]
+
+# パッケージ化に使う PyInstaller は配布時にだけ別途インストールする
+# (例) uv pip install pyinstaller

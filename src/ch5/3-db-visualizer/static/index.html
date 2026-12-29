@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DB可視化ツール</title>
+  <link rel="stylesheet" href="style.css">
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js">
+  </script>
+</head>
+<body>
+  <header class="header">
+    <h1>DB可視化ツール</h1>
+    <button id="openBtn">DBファイルを開く</button>
+    <span id="dbName">(DB未選択)</span>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>テーブル一覧</h2>
+      <div id="tables"></div>
+    </aside>
+
+    <main class="main">
+      <form id="askForm" class="ask">
+        <input id="question" type="text"
+          placeholder="例: 月ごとの売上合計を教えて">
+        <button id="askBtn" type="submit">質問する</button>
+      </form>
+      <p id="status" class="status"></p>
+
+      <h2>生成されたSQL</h2>
+      <pre id="sql" class="sql"></pre>
+
+      <h2>結果</h2>
+      <div class="result-wrap">
+        <table id="result"></table>
+      </div>
+
+      <h2>グラフ</h2>
+      <div class="chart-wrap">
+        <canvas id="chart"></canvas>
+      </div>
+
+      <h2>AIの分析</h2>
+      <p id="summary" class="summary"></p>
+    </main>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

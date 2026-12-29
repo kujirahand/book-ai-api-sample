@@ -1,0 +1,9 @@
+[project]
+name = "csv-excel"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "llm-ai-api>=0.6.0",
+    "pandas>=3",
+    "xlsxwriter>=3.2",
+]
