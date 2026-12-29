@@ -2,6 +2,20 @@
 
 5章4節「アクセスログを解析・可視化するデスクトップアプリを作ろう」のサンプルプログラムです。ここでは、書籍の本文に掲載していない「make_dummy_log.py」と「main.py」の内容を詳しく解説します。ログの集計（log_parser.py）とAIの呼び出し（ai_client.py）は、書籍の本文をご覧ください。
 
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [main.py](main.py) | ウィンドウを表示し、画面とPythonの処理をつなぐアプリの本体 |
+| [log_parser.py](log_parser.py) | アクセスログを解析、集計し、AIに渡す要約を作る処理 |
+| [ai_client.py](ai_client.py) | 集計結果の診断をAIに依頼する処理 |
+| [make_dummy_log.py](make_dummy_log.py) | 練習用のアクセスログ「sample_access.log」を作るプログラム |
+| [sample_access.log](sample_access.log) | 練習用のアクセスログ（架空のデータ） |
+| [static/index.html](static/index.html) | 画面の骨組み |
+| [static/main.js](static/main.js) | 画面の操作と、集計結果やグラフの表示 |
+| [static/style.css](static/style.css) | 画面のデザイン |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+
 ## 実行方法
 
 環境変数「OPENROUTER_API_KEY」にOpenRouterのAPIキーを設定してから、このフォルダで次のコマンドを実行します。

@@ -133,3 +133,32 @@ alias gs="git status"
 ```sh
 uv run pytest
 ```
+
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [my_shell.py](my_shell.py) | シェルの本体。入力を読み、解釈し、実行する流れを繰り返す |
+| [parser.py](parser.py) | 入力した1行を解釈する処理 |
+| [filer.py](filer.py) | `ls`や`cp`など、ファイル操作のコマンド |
+| [ai_helper.py](ai_helper.py) | コマンドの提案と、失敗の説明をAIに依頼する処理 |
+| [improver.py](improver.py) | AIが書いたコマンドを検査し、`features.py`に書き足す処理 |
+| [features.py](features.py) | `improve`で後から追加したコマンド |
+| [completer.py](completer.py) | Tabキーの補完候補を作る処理 |
+| [history.py](history.py) | 入力の履歴を保存する処理 |
+| [line_editor.py](line_editor.py) | 補完や履歴をreadlineにつなぐ処理 |
+| [prompt.py](prompt.py) | プロンプトの文字列を作る処理 |
+| [ui.py](ui.py) | 色や枠線で画面の表示を装飾する処理 |
+| [prompt-1-loop.md](prompt-1-loop.md) | 最小限の土台を作るプロンプト |
+| [prompt-2-filer.md](prompt-2-filer.md) | ファイル操作のコマンドを追加するプロンプト |
+| [prompt-3-input.md](prompt-3-input.md) | 入力しやすくするプロンプト |
+| [prompt-4-pipe.md](prompt-4-pipe.md) | コマンドを組み合わせられるようにするプロンプト |
+| [prompt-5-ai.md](prompt-5-ai.md) | AIに相談するコマンドを追加するプロンプト |
+| [prompt-6-improve.md](prompt-6-improve.md) | AIが新しいコマンドを書き足す機能を追加するプロンプト |
+| [prompt-7-rich.md](prompt-7-rich.md) | 色などの装飾を追加するプロンプト |
+| [tests/](tests/) | 自動テスト |
+| [.gitignore](.gitignore) | Gitの管理から外すファイルの指定 |
+| [.python-version](.python-version) | 使用するPythonのバージョンの指定 |
+| [LICENSE](LICENSE) | ライセンス（MIT License） |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |

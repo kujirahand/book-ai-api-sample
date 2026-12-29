@@ -4,7 +4,11 @@
 
 ## ファイル構成
 
-- `hello_local.py` : 自分のPCで動くローカルLLMにメッセージを送るスクリプト
+| ファイル | 説明 |
+|---|---|
+| [hello_local.py](hello_local.py) | 自分のPCで動くローカルLLMにメッセージを送り、返答を表示するプログラム |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
 
 ## 使い方
 

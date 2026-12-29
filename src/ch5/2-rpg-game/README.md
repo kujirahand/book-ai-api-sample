@@ -2,6 +2,20 @@
 
 5章2節「AIを活用したRPGゲームを作ってみよう」のサンプルプログラムです。ここでは、書籍の本文に全文を載せていない「main.py」の内容を詳しく解説します。ゲームの状態管理（game.py）とAIの呼び出し（ai_client.py）は、書籍の本文をご覧ください。
 
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [main.py](main.py) | ウィンドウを表示し、画面とPythonの処理をつなぐゲームの本体 |
+| [game.py](game.py) | ゲームのルールと、プレイヤーの状態の管理 |
+| [ai_client.py](ai_client.py) | NPCの台詞とイベントをAIに作らせる処理 |
+| [static/index.html](static/index.html) | ゲーム画面の骨組み |
+| [static/main.js](static/main.js) | 会話や行動の操作と、画面の更新 |
+| [static/style.css](static/style.css) | ゲーム画面のデザイン |
+| [static/img/](static/img/) | 場面の背景とNPCの画像 |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
+
 ## 実行方法
 
 環境変数「OPENROUTER_API_KEY」にOpenRouterのAPIキーを設定してから、このフォルダで次のコマンドを実行します。

@@ -13,6 +13,7 @@ records.json
 calorie.db
 chat.db
 todo.db
+batch_tasks.db
 
 # OSが作るファイル
 .DS_Store

@@ -2,6 +2,24 @@
 
 3章4節「AIとチャットできるWebアプリを作ろう (ストリーム対応)」のサンプルプログラムです。ここでは、書籍の本文に全文を載せていない「chat_config.py」「chat_schemas.py」「static/ui.js」「static/chat.js」の内容を詳しく解説します。AIの呼び出しとSSE変換（chat_stream.py）、エンドポイント（main.py）、SSEの受信（static/sse.js）は、書籍の本文をご覧ください。
 
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [main.py](main.py) | チャットAPIと画面のエンドポイント |
+| [chat_stream.py](chat_stream.py) | AIの返答を少しずつ受け取り、SSEの形式に変換する処理 |
+| [chat_config.py](chat_config.py) | 使用するAIモデルなどの設定値 |
+| [chat_schemas.py](chat_schemas.py) | リクエストの形式の定義と入力の検証 |
+| [static/index.html](static/index.html) | チャット画面の骨組み |
+| [static/chat.js](static/chat.js) | メッセージの送信処理と、会話履歴の管理 |
+| [static/sse.js](static/sse.js) | サーバーから届くSSEのデータを順に読み取る処理 |
+| [static/ui.js](static/ui.js) | メッセージの追加など、画面を操作する処理 |
+| [static/style.css](static/style.css) | チャット画面のデザイン |
+| [test_chat.py](test_chat.py) | チャットAPIの自動テスト（一部のテストはAIを呼び出すため、APIキーが必要） |
+| [.gitignore](.gitignore) | Gitの管理から外すファイルの指定 |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
+
 ## 実行方法
 
 環境変数「OPENROUTER_API_KEY」にOpenRouterのAPIキーを設定してから、このフォルダで次のコマンドを実行します。

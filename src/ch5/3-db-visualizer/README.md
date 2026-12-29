@@ -2,6 +2,21 @@
 
 5章3節「データベースを可視化するデスクトップアプリを作ろう」のサンプルプログラムです。ここでは、書籍の本文に全文を載せていない「make_sample_db.py」「main.py」「static/main.js」の内容を詳しく解説します。データベースの読み取りと安全検査（db.py）、AIの呼び出し（ai_client.py）は、書籍の本文をご覧ください。
 
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [main.py](main.py) | ウィンドウを表示し、画面とPythonの処理をつなぐアプリの本体 |
+| [db.py](db.py) | SQLiteを読み取り専用で開き、SQLの安全を確かめて実行する処理 |
+| [ai_client.py](ai_client.py) | 質問からのSQLの作成、グラフの種類の選択、結果の要約をAIに依頼する処理 |
+| [make_sample_db.py](make_sample_db.py) | 練習用のデータベース「sales.db」を作るプログラム |
+| [sales.db](sales.db) | 練習用の売上データベース |
+| [static/index.html](static/index.html) | 画面の骨組み |
+| [static/main.js](static/main.js) | 画面の操作と、表やグラフの描画 |
+| [static/style.css](static/style.css) | 画面のデザイン |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
+
 ## 実行方法
 
 環境変数「OPENROUTER_API_KEY」にOpenRouterのAPIキーを設定してから、このフォルダで次のコマンドを順に実行します。1つ目のコマンドで、練習用のデータベース「sales.db」を作成します。

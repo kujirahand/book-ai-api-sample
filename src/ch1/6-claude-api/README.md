@@ -4,8 +4,13 @@
 
 ## ファイル構成
 
-- `hello_claude.py` : Claudeにメッセージを送るプログラム
-- `claude_chat.py` : 会話履歴とストリーミング出力に対応したチャットアプリ
+| ファイル | 説明 |
+|---|---|
+| [hello_claude.py](hello_claude.py) | Claudeにメッセージを送り、返答を表示するプログラム |
+| [claude_chat.py](claude_chat.py) | 会話履歴とストリーミング出力に対応したチャットアプリ |
+| [.python-version](.python-version) | 使用するPythonのバージョンの指定 |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
 
 ## 環境変数の登録
 

@@ -16,14 +16,14 @@ git clone https://github.com/kujirahand/book-ai-api-sample.git
 
 | フォルダ | 内容 |
 |---|---|
-| `src/ch0` | コラム |
-| `src/ch1` | PythonからAI APIを使ってみよう |
-| `src/ch2` | AIで仕事を自動化するアプリを作ろう |
-| `src/ch3` | AIを活用したWebサービスを作ろう |
-| `src/ch4` | 発展的なWebサービスを作ろう |
-| `src/ch5` | AIでゲームやデスクトップアプリを作ろう |
-| `src/ch6` | AIエージェントとGit/GitHub |
-| `src/ch7` | 発展的なAIアプリを作ろう |
+| [src/ch0](src/ch0/) | コラム |
+| [src/ch1](src/ch1/) | PythonからAI APIを使ってみよう |
+| [src/ch2](src/ch2/) | AIで仕事を自動化するアプリを作ろう |
+| [src/ch3](src/ch3/) | AIを活用したWebサービスを作ろう |
+| [src/ch4](src/ch4/) | 発展的なWebサービスを作ろう |
+| [src/ch5](src/ch5/) | AIでゲームやデスクトップアプリを作ろう |
+| [src/ch6](src/ch6/) | AIエージェントとGit/GitHub |
+| [src/ch7](src/ch7/) | 発展的なAIアプリを作ろう |
 
 ## 実行前の準備 - APIキーを環境変数に設定
 

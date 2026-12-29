@@ -2,6 +2,19 @@
 
 5章5節「デスクトップアプリの配布とAPIキーの保護」のサンプルプログラムです。ここでは、書籍の本文に全文を載せていない「main.py」の内容を詳しく解説します。キーの保管（settings.py）とAIの呼び出し（ai_client.py）は、書籍の本文をご覧ください。
 
+## ファイル構成
+
+| ファイル | 説明 |
+|---|---|
+| [main.py](main.py) | ウィンドウを表示し、画面とPythonの処理をつなぐアプリの本体 |
+| [settings.py](settings.py) | APIキーをOSの資格情報ストアに保存、取得、削除する処理 |
+| [ai_client.py](ai_client.py) | 受け取ったAPIキーを使って、AIに質問する処理 |
+| [static/index.html](static/index.html) | 画面の骨組み |
+| [static/main.js](static/main.js) | APIキーの登録と削除、質問の送信を行う画面側の処理 |
+| [static/style.css](static/style.css) | 画面のデザイン |
+| [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
+| [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
+
 ## 実行方法
 
 このフォルダで次のコマンドを実行します。APIキーは、起動した画面から入力します。
