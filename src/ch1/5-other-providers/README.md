@@ -1,28 +1,32 @@
-# 6-claude-api
+# 5-other-providers
 
-統一ライブラリ`llm-ai-api`を使って、Claude APIを直接呼び出すサンプルです。
+統一ライブラリ`llm-ai-api`を使って、OpenAIのAPI、Claude API、ローカルLLM（LM Studio）を直接呼び出すサンプルです。使いたいプロバイダーのプログラムだけを試せます。
 
 ## ファイル構成
 
 | ファイル | 説明 |
 |---|---|
+| [hello_openai.py](hello_openai.py) | OpenAIにメッセージを送り、返答を表示するプログラム |
 | [hello_claude.py](hello_claude.py) | Claudeにメッセージを送り、返答を表示するプログラム |
 | [claude_chat.py](claude_chat.py) | 会話履歴とストリーミング出力に対応したチャットアプリ |
+| [hello_local.py](hello_local.py) | 自分のPCで動くローカルLLMにメッセージを送り、返答を表示するプログラム |
 | [.python-version](.python-version) | 使用するPythonのバージョンの指定 |
 | [pyproject.toml](pyproject.toml) | プロジェクトの設定と、使用するライブラリの一覧 |
 | [uv.lock](uv.lock) | ライブラリのバージョンを固定するファイル（uvが自動で作成） |
 
 ## 環境変数の登録
 
-AnthropicのAPIキーを、環境変数`ANTHROPIC_API_KEY`に登録します。`llm-ai-api`が自動的に読み込みます。
+使うプロバイダーのAPIキーを環境変数に登録します。`llm-ai-api`が自動的に読み込みます。ローカルLLMにAPIキーは不要です。
 
 ```bash
 # macOS / Linux
+export OPENAI_API_KEY="（OpenAIのAPIキー）"
 export ANTHROPIC_API_KEY="（AnthropicのAPIキー）"
 ```
 
 ```powershell
 # Windows（PowerShell）
+$env:OPENAI_API_KEY = "（OpenAIのAPIキー）"
 $env:ANTHROPIC_API_KEY = "（AnthropicのAPIキー）"
 ```
 
@@ -31,12 +35,20 @@ $env:ANTHROPIC_API_KEY = "（AnthropicのAPIキー）"
 ターミナルでこのフォルダに移動し、次のコマンドを実行します。
 
 ```bash
+# OpenAIのAPIの呼び出し
+uv run python hello_openai.py
+
 # Claude APIの呼び出し
 uv run python hello_claude.py
 
 # チャットアプリの実行（「exit」と入力すると終了）
 uv run python claude_chat.py
+
+# ローカルLLMの呼び出し
+uv run python hello_local.py
 ```
+
+`hello_local.py`は、LM Studioのローカルサーバーを起動してから実行します。使うモデルに合わせて、変数`MODEL`を書き換えてください。
 
 ## claude_chat.pyの解説
 

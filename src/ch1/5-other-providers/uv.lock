@@ -11,19 +11,19 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "llm-ai-api", specifier = ">=0.6.0" }]
+requires-dist = [{ name = "llm-ai-api", specifier = ">=0.6.2" }]
 
 [[package]]
 name = "anyio"
-version = "4.15.1"
+version = "4.16.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "idna" },
     { name = "typing-extensions", marker = "python_full_version < '3.15'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a9/d2/f4d173e22df740bc37b1db102b386ba719b66e95b0f0d751f556b387e6d2/anyio-4.15.1.tar.gz", hash = "sha256:9f28306018cbd6d329e64a36d58256edff76dd996fe423bc957326e578b82a94", size = 276966, upload-time = "2026-09-05T10:42:39.44Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz", hash = "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb", size = 310971, upload-time = "2026-11-01T11:20:07.282Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/12/b8/4bd346e22b28902df4d651910f5242c28d84e4a5c2435ca5c3f797ed7e2e/anyio-4.15.1-py3-none-any.whl", hash = "sha256:6152fdbbf9a77fdec97731721bebf7c4c44f7c29b424b0065826173efc7ed101", size = 132079, upload-time = "2026-09-05T10:42:37.923Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl", hash = "sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026", size = 134521, upload-time = "2026-11-01T11:20:05.59Z" },
 ]
 
 [[package]]
@@ -83,14 +83,14 @@ wheels = [
 
 [[package]]
 name = "llm-ai-api"
-version = "0.6.0"
+version = "0.6.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a8/21/5859b859a823c0f13f14d37569634779b306c0fd8ce8b0ef485a0dbbbb64/llm_ai_api-0.6.0.tar.gz", hash = "sha256:ce47d2f8f10217a6b59d93fc567278bb6ed44e7d7fe201f9252601819632a6e7", size = 126866, upload-time = "2026-11-01T01:05:19.895Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f5/26/e710344c9e6c5b76f2edbd82ada05cd6d0f040146c71adf598b71f19106b/llm_ai_api-0.6.5.tar.gz", hash = "sha256:929ac218b9ffb419515d68959525841ec9770677b29e3fd8f0377e24df63d76b", size = 189419, upload-time = "2026-12-25T06:11:51.045Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a6/97/336c7bd8c9a06f80f4fd01309156082ec896e7ba65f4497e4a3e20fe103a/llm_ai_api-0.6.0-py3-none-any.whl", hash = "sha256:bd55a5c892eaf86e1cda0729ca826d5b8fa561265dde5354c73829f6c126a284", size = 78874, upload-time = "2026-11-01T01:05:18.346Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/ee/e0c3a6acceef91fa22a3793db6a4648c69645c2d61e7ae78418150407ac0/llm_ai_api-0.6.5-py3-none-any.whl", hash = "sha256:e9316735d27e0bef31386eb1a931a381c2d53380a9d04c4a4ab624763f61957b", size = 107028, upload-time = "2026-12-25T06:11:49.82Z" },
 ]
 
 [[package]]
