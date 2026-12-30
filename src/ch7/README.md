@@ -15,3 +15,10 @@
 ## 実行前の準備
 
 AIを使う機能の実行には、環境変数`OPENROUTER_API_KEY`の設定が必要です。設定方法は、[ルートのREADME](../../README.md)を参照してください。3節から5節のフォルダには、AIエージェントへの依頼文（プロンプトやIssue）も収録しています。
+
+## 発展版
+
+書籍の執筆完了後に、4節のシェルと、5節のブラウザは、大幅に機能を追加したものを次のURLでOSSとして公開しています。
+
+- [4節のシェルの発展 - KAI Shell](https://github.com/kujirahand/tui-browser-python)
+- [5節のブラウザの発展 - KTB Browser](https://github.com/kujirahand/tui-browser-python)
