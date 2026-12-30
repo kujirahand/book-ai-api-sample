@@ -20,5 +20,5 @@ AIを使う機能の実行には、環境変数`OPENROUTER_API_KEY`の設定が�
 
 書籍の執筆完了後に、4節のシェルと、5節のブラウザは、大幅に機能を追加したものを次のURLでOSSとして公開しています。
 
-- [4節のシェルの発展 - KAI Shell](https://github.com/kujirahand/tui-browser-python)
+- [4節のシェルの発展 - KAI Shell](https://github.com/kujirahand/ai-shell-python)
 - [5節のブラウザの発展 - KTB Browser](https://github.com/kujirahand/tui-browser-python)
