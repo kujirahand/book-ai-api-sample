@@ -31,11 +31,11 @@ git clone https://github.com/kujirahand/book-ai-api-sample.git
 
 | 環境変数 | 使用するサンプル | APIキーの取得先 |
 |---|---|---|
-| `OPENROUTER_API_KEY` | 1章5節と、2章以降のほとんどのサンプル | [OpenRouter](https://openrouter.ai/) |
-| `OPENAI_API_KEY` | 1章4節（`src/ch1/4-openai`） | [OpenAI](https://platform.openai.com/) |
-| `ANTHROPIC_API_KEY` | 1章6節（`src/ch1/6-claude-api`） | [Claude Console](https://platform.claude.com/) |
+| `OPENROUTER_API_KEY` | 1章4節（`src/ch1/4-openrouter`）と、2章以降のほとんどのサンプル | [OpenRouter](https://openrouter.ai/) |
+| `OPENAI_API_KEY` | 1章5節（`src/ch1/5-other-providers`）のOpenAIのサンプル | [OpenAI](https://platform.openai.com/) |
+| `ANTHROPIC_API_KEY` | 1章5節（`src/ch1/5-other-providers`）のClaude APIのサンプル | [Claude Console](https://platform.claude.com/) |
 
-まずは`OPENROUTER_API_KEY`を設定してください。2章以降のサンプルは、特に断りがない限り、このキーだけで動かせます。なお、1章8節のローカルLLMのサンプルには、APIキーは不要です。また、5章5節（`src/ch5/5-packaging-security`）は、環境変数ではなく、アプリの設定画面からAPIキーを登録します。
+まずは`OPENROUTER_API_KEY`を設定してください。2章以降のサンプルは、特に断りがない限り、このキーだけで動かせます。なお、1章5節のローカルLLMのサンプルには、APIキーは不要です。また、5章5節（`src/ch5/5-packaging-security`）は、環境変数ではなく、アプリの設定画面からAPIキーを登録します。
 
 macOS/Linuxの場合は、ターミナルで次のコマンドを実行します。
 
@@ -59,7 +59,7 @@ $env:OPENROUTER_API_KEY="取得したAPIキー"
 Pythonの環境管理には[uv](https://docs.astral.sh/uv/)を使います。APIキーを設定したターミナルで、サンプルのフォルダへ移動して、`uv run`で実行します。
 
 ```sh
-cd src/ch1/5-openrouter
+cd src/ch1/4-openrouter
 uv run hello_openrouter.py
 ```
 
